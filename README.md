@@ -137,11 +137,3 @@ curl "http://localhost:5003/api/values/last?fileName=sample.csv"
 ```
 
 Через Swagger: откройте http://localhost:5003 и используйте UI.
-
-## Типичные проблемы
-
-| Проблема | Что сделать |
-|---|---|
-| `password authentication failed for user "postgres"` | Запущен другой PostgreSQL на 5432. Остановите его или поправьте строку подключения. |
-| `Bind for 0.0.0.0:5432 failed: port is already allocated` | Порт занят другим контейнером/службой. Освободите 5432: `docker ps`, затем `docker stop <имя>`. |
-| Порт API другой | Смотрите `TimescaleApi/Properties/launchSettings.json` |
