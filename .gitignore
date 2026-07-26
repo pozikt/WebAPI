@@ -1,0 +1,21 @@
+##
+# .gitignore for .NET
+##
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.DotSettings.user
+appsettings.*.local.json
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+coverage/
+*.nupkg
+*.snupkg
+.idea/

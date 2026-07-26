@@ -1,0 +1,23 @@
+@TimescaleApi_HostAddress = http://localhost:5003
+
+### Upload CSV
+POST {{TimescaleApi_HostAddress}}/api/files/upload
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="file"; filename="sample.csv"
+Content-Type: text/csv
+
+Date;ExecutionTime;Value
+2024-06-01T10-00-00.0000Z;1.5;10.0
+2024-06-01T10-05-00.0000Z;2.0;20.5
+------Boundary--
+
+### Get Results
+GET {{TimescaleApi_HostAddress}}/api/results
+
+### Get Results with filters
+GET {{TimescaleApi_HostAddress}}/api/results?fileName=sample.csv&averageValueFrom=10&averageValueTo=50
+
+### Get last 10 values
+GET {{TimescaleApi_HostAddress}}/api/values/last?fileName=sample.csv
